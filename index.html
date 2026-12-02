@@ -3,383 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Official webpage for Shameer Ahamed's First Project.">
-  <meta name="author" content="Shameer Ahamed">
-  
-  <!-- Social Media Preview Tags (Open Graph) -->
-  <meta property="og:title" content="First Project | Shameer Ahamed">
-  <meta property="og:description" content="Explore my latest web development project hosted on GitHub Pages.">
-  <meta property="og:type" content="website">
-
-  <title>First Project | Shameer Ahamed</title>
-
-  <!-- Simple Emoji Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-
-  <style>
-    /* 1. CSS Variables & Theme Setup */
-    :root {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f8fafc;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --border: #e2e8f0;
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-    }
-
-    /* Automatic Dark Mode Support */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-primary: #0f172a;
-        --bg-secondary: #1e293b;
-        --text-primary: #f8fafc;
-        --text-secondary: #94a3b8;
-        --accent: #3b82f6;
-        --accent-hover: #60a5fa;
-        --border: #334155;
-        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-      }
-    }
-
-    /* 2. Global Reset & Typography */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* 3. Navigation Bar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: var(--bg-primary);
-      border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
-    }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    /* 4. Reusable Layout & Buttons */
-    section {
-      padding: 5rem 1.5rem;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 3rem auto;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-      border: none;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background-color: transparent;
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--bg-secondary);
-    }
-
-    /* 5. Hero Section */
-    .hero {
-      text-align: center;
-      padding: 6rem 1.5rem;
-      background-color: var(--bg-secondary);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--text-secondary);
-      max-width: 650px;
-      margin: 0 auto 2rem auto;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* 6. Features / Projects Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-
-    .card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-    }
-
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    /* 7. About Section */
-    .about-box {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2.5rem;
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    /* 8. Contact Form */
-    .contact-form {
-      max-width: 550px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    label {
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-
-    input, textarea {
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 1rem;
-    }
-
-    input:focus, textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
-    }
-
-    /* 9. Footer */
-    footer {
-      background-color: var(--bg-secondary);
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .social-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Mobile Adjustment */
-    @media (max-width: 600px) {
-      .nav-links {
-        gap: 1rem;
-        font-size: 0.9rem;
-      }
-    }
-  </style>
+  <title>Modern Enhanced Webpage</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">FirstProject</a>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">BrandLogo</a>
       <nav>
         <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="btn-small">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Welcome to My Webpage</h1>
-        <p>A clean, modern, and responsive website built with HTML5 and CSS3, deployed live via GitHub Pages.</p>
-        <div class="hero-buttons">
-          <a href="#features" class="btn btn-primary">Explore Features</a>
-          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">View Source Code</a>
+  <section id="home" class="hero">
+    <div class="container">
+      <h1>Build Modern Websites Faster</h1>
+      <p>A clean, responsive HTML and CSS starter template with all the essential layout components built in.</p>
+      <div class="hero-buttons">
+        <a href="#features" class="btn btn-primary">Explore Features</a>
+        <a href="#about" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Cards Grid -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2 class="section-title">Core Features</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Responsive Grid</h3>
+          <p>Automatically adapts from multi-column desktop views to single-column mobile screens using CSS Grid.</p>
+        </div>
+        <div class="card">
+          <h3>CSS Variables</h3>
+          <p>Change your entire site's color palette and typography from one central place at the top of the stylesheet.</p>
+        </div>
+        <div class="card">
+          <h3>Interactive States</h3>
+          <p>Includes smooth scrolling, hover elevations, and accessible focus outlines for buttons and forms.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Features / Projects Section -->
-    <section id="features">
-      <div class="container">
-        <h2 class="section-title">What's Included</h2>
-        <p class="section-subtitle">Everything you need for a complete, fast-loading modern web presence.</p>
-        
-        <div class="grid">
-          <div class="card">
-            <div class="card-icon">📱</div>
-            <h3>Fully Responsive</h3>
-            <p>Adapts automatically to mobile phones, tablets, and desktop monitors using modern CSS Grid and Flexbox.</p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">🌓</div>
-            <h3>Auto Dark Mode</h3>
-            <p>Automatically switches between light and dark color themes based on the visitor's device settings.</p>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Fast & SEO Ready</h3>
-            <p>Zero external libraries mean instant load times, paired with built-in meta tags for search engines.</p>
-          </div>
-        </div>
+  <!-- Two-Column About Section -->
+  <section id="about" class="section bg-light">
+    <div class="container split-layout">
+      <div class="split-text">
+        <h2>Designed for Clarity</h2>
+        <p>This layout uses semantic HTML5 tags paired with modern Flexbox and Grid techniques. You can easily swap out text, add images, or duplicate sections to fit your project.</p>
+        <ul class="check-list">
+          <li>Clean reset and box-sizing rules</li>
+          <li>Sticky header with smooth anchor links</li>
+          <li>Ready-to-use contact form styling</li>
+        </ul>
       </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-      <div class="container">
-        <h2 class="section-title">About This Project</h2>
-        <div class="about-box">
-          <p>This site serves as the central hub for <strong>first-project</strong>. You can customize this text to introduce yourself, showcase your portfolio work, or document your software projects.</p>
-        </div>
+      <div class="split-media">
+        <div class="image-placeholder">Image / Media Area</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Have a question or want to collaborate? Send a message below.</p>
-        
-        <!-- Note: Replace action URL with a free Formspree endpoint to receive real emails -->
-        <form class="contact-form" action="mailto:your-email@example.com" method="post" enctype="text/plain">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your Name" required>
-          </div>
-          
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required>
-          </div>
-          
-          <div class="form-group">
-            <label for="message">Message</label>
+  <!-- Contact Form Section -->
+  <section id="contact" class="section">
+    <div class="container form-container">
+      <h2 class="section-title">Get In Touch</h2>
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 BrandLogo. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
