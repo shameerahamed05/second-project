@@ -1,451 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kova Studio — Crafted Digital Spaces</title>
-  <style>
-    /* --- UNIQUE ORGANIC COLOR PALETTE --- */
-    :root {
-      --bg-primary: #F6F3EB;       /* Warm Alabaster */
-      --bg-secondary: #ECE6D8;     /* Raw Linen */
-      --bg-card: #FAF8F3;          /* Soft Ivory */
-      --ink-primary: #1C2321;      /* Deep Pine Charcoal */
-      --ink-muted: #525B56;        /* Slate Moss */
-      --accent-rust: #C85A32;      /* Terracotta Clay */
-      --accent-rust-hover: #A94623;
-      --accent-sage: #5E7056;      /* Deep Olive Sage */
-      --border-hairline: #D5CEBE;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Pombal – Café & Pastelaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#23409A; --ink:#14214F; --custard:#F2D16B; --coral:#D6452F;
+  --bg:#F5F6F1; --card:#FFFFFF; --text:#14214F; --muted:#52608A; --line:#CBD1E3;
+  --hero-bg:#23409A; --hero-text:#F2D16B;
+  --serif:'Young Serif',Georgia,serif; --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1533; --card:#172046; --text:#F1EFE4; --muted:#A5B0D6; --line:#2C3868;
+    --hero-bg:#172046; --hero-text:#F2D16B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1533; --card:#172046; --text:#F1EFE4; --muted:#A5B0D6; --line:#2C3868;
+  --hero-bg:#172046; --hero-text:#F2D16B; color-scheme:dark;
+}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px}
 
-      --font-serif: "Georgia", "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:22px;text-decoration:none;color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{color:var(--custard)}}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:4px;padding:13px 22px;font:700 16px var(--sans);cursor:pointer;text-decoration:none}
+.btn:hover{background:#b93822}
+nav .btn{padding:9px 16px}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:4px;padding:8px 12px;font:500 15px var(--sans);cursor:pointer}
+
+.hero{background:var(--hero-bg);color:var(--hero-text);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:0;bottom:0;width:46%;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23F2D16B' stroke-width='2'%3E%3Ccircle cx='44' cy='44' r='30'/%3E%3Ccircle cx='44' cy='44' r='12'/%3E%3Cpath d='M44 0v14M44 74v14M0 44h14M74 44h14'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='6' fill='%23F2D16B'/%3E%3Ccircle cx='88' cy='88' r='6' fill='%23F2D16B'/%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.hero .wrap{position:relative;z-index:1;padding-top:84px;padding-bottom:92px}
+.hero h1{font-size:clamp(46px,9vw,92px);max-width:11ch;letter-spacing:-.01em}
+.hero p{max-width:34em;font-size:19px;color:#E7E9F5;margin:22px 0 30px}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 14px;border:1px solid rgba(242,209,107,.5);border-radius:99px;font-size:15px;color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.dot.open{background:#5EE08A}.dot.closed{background:var(--coral)}
+
+section{padding:76px 0}
+.lede{color:var(--muted);max-width:36em;margin:0 0 32px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:none;border:1.5px solid var(--line);color:var(--text);border-radius:99px;padding:8px 18px;font:500 16px var(--sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.items li{padding:16px 0;border-bottom:1px dashed var(--line)}
+.row{display:flex;gap:10px;align-items:baseline}
+.row b{font-family:var(--serif);font-weight:400;font-size:20px}
+.row i{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-4px);min-width:20px}
+.row span{font-weight:700}
+.items p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.tag{font-size:13px;background:var(--custard);color:var(--ink);border-radius:3px;padding:1px 7px;margin-left:8px;font-weight:700}
+
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.about p{margin:0 0 16px}
+.note{background:var(--custard);color:var(--ink);padding:26px;border-radius:4px;transform:rotate(1.2deg)}
+.note h3{font-size:24px;margin-bottom:8px}
+.note p{margin:0}
+
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.hours{width:100%;border-collapse:collapse;margin:10px 0 22px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today{font-weight:700;color:var(--coral)}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;font:400 16px var(--sans);color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:4px}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--coral)}
+.err{display:block;color:var(--coral);font-size:14px;min-height:0;margin-top:4px}
+.ok{background:var(--card);border:2px solid var(--blue);border-radius:6px;padding:28px}
+.ok h3{font-size:28px;margin-bottom:8px}
+
+footer{background:var(--ink);color:#D9DDEE;padding:44px 0 36px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}
+footer a{color:var(--custard)}
+footer .logo{color:var(--custard)}
+
+@media (max-width:780px){
+  .burger{display:block}
+  nav ul{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg);flex-direction:column;align-items:flex-start;gap:0;padding:8px 22px 18px;border-bottom:1px solid var(--line)}
+  nav ul.show{display:flex}
+  nav li{width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+  nav li:last-child{border:0}
+  .items,.about,.split,.f2{grid-template-columns:1fr}
+  .about,.split{gap:34px}
+  .hero::after{width:70%;opacity:.3}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Casa Pombal</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-list">Menu</button>
+    <nav aria-label="Main">
+      <ul id="menu-list">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Our story</a></li>
+        <li><a href="#visit">Hours</a></li>
+        <li><a class="btn" href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>Custard tarts, still warm.</h1>
+    <p>A neighbourhood café with a tiled floor and an oven that starts at 6 a.m. Come for coffee, stay for the tarts, split a toastie with whoever you brought.</p>
+    <a class="btn" href="#book">Book a table</a>
+    <div><span class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">Checking hours…</span></span></div>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>What’s on today</h2>
+    <p class="lede">Everything is made in the building. If the tarts run out, they run out. Ask us about oat or almond milk, no extra charge.</p>
+    <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+    <ul class="items" id="items" role="tabpanel"></ul>
+  </div>
+</section>
+
+<section id="about" style="background:var(--card)">
+  <div class="wrap about">
+    <div>
+      <h2>Two sisters, one oven</h2>
+      <p>Ines and Marta Pombal opened the café in 2016 in their grandmother’s old bakery on the corner of Rua das Flores. The oven came with the building, and so did the recipe for the tarts.</p>
+      <p>We buy beans from a small roaster two streets away, bread from the baker next door, and eggs from a farm that sends us a card every Christmas.</p>
+    </div>
+    <div class="note">
+      <h3>Good to know</h3>
+      <p>Dogs are welcome on the terrace. The back room seats up to ten, so tell us when you book if you’re coming as a group.</p>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap split">
+    <div>
+      <h2>Find us</h2>
+      <p>14 Rua das Flores<br>Lisbon 1200-195</p>
+      <table class="hours" id="hours" aria-label="Opening hours"></table>
+      <p><a href="tel:+351210000000">+351 21 000 0000</a><br><a href="mailto:hello@casapombal.example">hello@casapombal.example</a></p>
+    </div>
+    <div id="book">
+      <h2>Book a table</h2>
+      <form id="form" novalidate>
+        <div class="f2">
+          <label>Name<input id="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+          <label>Email<input id="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></label>
+          <label>Date<input id="date" type="date" required><span class="err" id="e-date"></span></label>
+          <label>Time<select id="time" required></select><span class="err" id="e-time"></span></label>
+        </div>
+        <label>Guests
+          <select id="guests"></select>
+        </label>
+        <label>Anything we should know?<textarea id="notes" rows="3" placeholder="Allergies, a birthday, a pram"></textarea></label>
+        <button class="btn" type="submit">Request booking</button>
+      </form>
+      <div class="ok" id="ok" hidden tabindex="-1">
+        <h3 id="okTitle"></h3>
+        <p id="okText"></p>
+        <button class="btn" id="again" type="button">Make another booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="logo">Casa Pombal</span><br>Café & pastelaria since 2016</div>
+    <div>Closed on Mondays and on 25 December.<br>Card and cash both welcome.</div>
+    <div><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MENU = {
+    "Coffee":[
+      ["Bica","Short, strong, the local espresso",1.4],
+      ["Galão","Tall and milky, in a glass",3.2],
+      ["Flat white","Double shot, steamed milk",3.8],
+      ["Cold brew","Steeped for 18 hours",4.2]],
+    "Pastries":[
+      ["Pastel de nata","Custard tart, baked every 40 minutes",1.9,"Always warm"],
+      ["Bola de Berlim","Doughnut with egg cream",3.5],
+      ["Queijada","Fresh cheese and cinnamon",2.6],
+      ["Almond croissant","Twice baked, a little messy",3.9]],
+    "Lunch":[
+      ["Tosta mista","Ham, cheese, thick white bread",5.5],
+      ["Bifana","Garlicky pork, soft roll",6.8],
+      ["Soup of the day","Ask at the counter, comes with bread",4.9],
+      ["Garden toastie","Courgette, goat’s cheese, mint",7.2,"Vegetarian"]],
+    "Drinks":[
+      ["Fresh orange juice","Squeezed when you order",4.0],
+      ["Iced tea","Peach and black tea",3.4],
+      ["Ginjinha","Cherry liqueur, one small cup",2.5],
+      ["Glass of vinho verde","Cold and a little fizzy",4.5]]
+  };
+  var HOURS = [[0,"Sunday",9,19],[1,"Monday",null,null],[2,"Tuesday",8,18],[3,"Wednesday",8,18],[4,"Thursday",8,18],[5,"Friday",8,22],[6,"Saturday",9,22]];
+  var $ = function(id){return document.getElementById(id)};
+  var fmtH = function(h){return (h%12||12)+(h<12||h===24?" am":" pm")};
+
+  /* Menu tabs */
+  var tabs=$("tabs"), items=$("items"), cats=Object.keys(MENU);
+  function showCat(c){
+    Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.textContent===c)});
+    items.innerHTML=MENU[c].map(function(m){
+      return '<li><div class="row"><b>'+m[0]+(m[3]?'<span class="tag">'+m[3]+'</span>':'')+'</b><i></i><span>€'+m[2].toFixed(2)+'</span></div><p>'+m[1]+'</p></li>';
+    }).join("");
+  }
+  cats.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.className="tab";b.setAttribute("role","tab");b.textContent=c;
+    b.onclick=function(){showCat(c)};
+    tabs.appendChild(b);
+  });
+  showCat(cats[0]);
+
+  /* Hours table + open now */
+  var now=new Date(), d=now.getDay();
+  $("hours").innerHTML=HOURS.slice(1).concat([HOURS[0]]).map(function(h){
+    return '<tr'+(h[0]===d?' class="today"':'')+'><td>'+h[1]+'</td><td>'+(h[2]===null?'Closed':fmtH(h[2])+' – '+fmtH(h[3]))+'</td></tr>';
+  }).join("");
+  function updateStatus(){
+    var n=new Date(), t=HOURS[n.getDay()], hr=n.getHours()+n.getMinutes()/60, open=t[2]!==null&&hr>=t[2]&&hr<t[3];
+    $("dot").className="dot "+(open?"open":"closed");
+    $("statusText").textContent=open?"Open now, until "+fmtH(t[3]):"Closed right now";
+  }
+  updateStatus();setInterval(updateStatus,60000);
+
+  /* Mobile nav */
+  var burger=$("burger"), list=$("menu-list");
+  burger.onclick=function(){var s=list.classList.toggle("show");burger.setAttribute("aria-expanded",s)};
+  list.addEventListener("click",function(e){if(e.target.tagName==="A"){list.classList.remove("show");burger.setAttribute("aria-expanded","false")}});
+
+  /* Booking form */
+  var dateEl=$("date"), timeEl=$("time"), guestsEl=$("guests");
+  function iso(x){var o=x.getTimezoneOffset();return new Date(x.getTime()-o*60000).toISOString().slice(0,10)}
+  dateEl.min=iso(new Date());
+  var max=new Date();max.setDate(max.getDate()+90);dateEl.max=iso(max);
+  for(var g=1;g<=10;g++){guestsEl.add(new Option(g+(g===1?" guest":" guests"),g))}
+  guestsEl.value="2";
+
+  function fillTimes(){
+    timeEl.innerHTML="";
+    if(!dateEl.value){timeEl.add(new Option("Pick a date first",""));return}
+    var p=dateEl.value.split("-"), day=new Date(p[0],p[1]-1,p[2]).getDay(), h=HOURS[day];
+    if(h[2]===null){timeEl.add(new Option("Closed that day",""));return}
+    timeEl.add(new Option("Choose a time",""));
+    for(var m=h[2]*60;m<=(h[3]-1)*60;m+=30){
+      var hh=Math.floor(m/60), mm=m%60;
+      timeEl.add(new Option((hh%12||12)+":"+(mm?"30":"00")+(hh<12?" am":" pm"),String(hh).padStart(2,"0")+":"+(mm?"30":"00")));
     }
+  }
+  fillTimes();dateEl.addEventListener("change",fillTimes);
 
-    /* --- RESET & BASE --- */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--ink-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* --- HEADER & NAVIGATION --- */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: rgba(246, 243, 235, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      font-weight: bold;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      background-color: var(--accent-rust);
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.8rem;
-      align-items: center;
-    }
-
-    nav a {
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--ink-primary);
-    }
-
-    .nav-cta {
-      padding: 0.5rem 1.1rem;
-      border: 1px solid var(--ink-primary);
-      border-radius: 4px;
-      color: var(--ink-primary) !important;
-      font-weight: 500;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background-color: var(--ink-primary);
-      color: var(--bg-primary) !important;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border-hairline);
-      border-radius: 4px;
-      padding: 0.35rem 0.65rem;
-      font-size: 1.25rem;
-      cursor: pointer;
-      color: var(--ink-primary);
-    }
-
-    /* --- HERO SECTION --- */
-    .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 5rem 1.5rem 4.5rem;
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .eyebrow {
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      color: var(--accent-rust);
-      font-weight: 700;
-      margin-bottom: 1rem;
-      display: block;
-    }
-
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
-      line-height: 1.12;
-      font-weight: normal;
-      margin-bottom: 1.4rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--ink-muted);
-      max-width: 540px;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-rust);
-      color: #FFFDF9;
-      padding: 0.85rem 1.7rem;
-      border-radius: 4px;
-      font-weight: 500;
-      border: none;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: background-color 0.2s ease;
-      display: inline-block;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-rust-hover);
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--ink-primary);
-      padding: 0.85rem 1.7rem;
-      border-radius: 4px;
-      font-weight: 500;
-      border: 1px solid var(--border-hairline);
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease;
-      display: inline-block;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink-primary);
-    }
-
-    .hero-card {
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-hairline);
-      padding: 2rem;
-      border-radius: 6px;
-    }
-
-    .hero-card-stat {
-      font-family: var(--font-serif);
-      font-size: 2.75rem;
-      color: var(--ink-primary);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-card-label {
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    /* --- SECTIONS & FILTERABLE GRID --- */
-    .section {
-      padding: 4.5rem 1.5rem;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .section-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .section-header {
-      max-width: 560px;
-    }
-
-    .section-header h2 {
-      font-family: var(--font-serif);
-      font-size: 2.1rem;
-      font-weight: normal;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-header p {
-      color: var(--ink-muted);
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background-color: transparent;
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-muted);
-      padding: 0.45rem 0.95rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background-color: var(--ink-primary);
-      color: var(--bg-primary);
-      border-color: var(--ink-primary);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      padding: 2rem;
-      border-radius: 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--ink-muted);
-    }
-
-    .card.hidden {
-      display: none;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-sage);
-      background-color: rgba(94, 112, 86, 0.14);
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
-      margin-bottom: 1rem;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: normal;
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .card-link {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent-rust);
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .card-link:hover {
-      text-decoration: underline;
-    }
-
-    /* --- ABOUT & FAQ SPLIT --- */
-    .alt-bg {
-      background-color: var(--bg-secondary);
-    }
-
-    .split-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: start;
-    }
-
-    .quote-box {
-      border-left: 3px solid var(--accent-rust);
-      padding-left: 1.5rem;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.2rem;
-      color: var(--ink-primary);
-      margin-top: 1.5rem;
-    }
-
-    /* --- FAQ ACCORDION --- */
-    .faq-item {
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 1rem 0;
-    }
-
-    .faq-question {
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: left;
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      color: var(--ink-primary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.25rem 0;
-    }
-
-    .faq-icon {
-      font-family: var(--font-sans);
-      font-size: 1.25rem;
-      color: var(--accent-rust);
-      transition: transform 0.2s ease;
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.25s ease;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-    }
-
-    .faq-item.open .faq-answer {
-      max-height: 200px;
-      padding-top: 0.65rem;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-    }
-
-    /* --- CONTACT FORM --- */
-    .contact-wrapper {
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 0.4rem;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      background-color: #FFFDF9;
-      border: 1px solid var(--border-hairline);
-      border-radius: 4px;
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      color: var(--ink-primary);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-rust);
-    }
-
+  function setErr(id,msg){
+    var f=$(id);$("e-"+id).textContent=msg||"";
+    if(msg)f.setAttribute("aria-invalid","true");else f.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true, name=$("name").value.trim(), email=$("email").value.trim();
+    ok=setErr("name",name.length<2?"Enter your name so we can greet you.":"")&&ok;
+    ok=setErr("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"":"Enter an email like name@example.com.")&&ok;
+    ok=setErr("date",dateEl.value?"":"Choose a date.")&&ok;
+    ok=setErr("time",timeEl.value?"":(dateEl.value&&timeEl.options[0].text==="Closed that day"?"We’re closed that day. Try another date.":"Choose a time."))&&ok;
+    if(!ok){var first=document.querySelector('[aria-invalid="true"]');if(first)first.focus();return}
+    var p=dateEl.value.split("-"), dt=new Date(p[0],p[1]-1,p[2]);
+    var nice=dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+    var tt=timeEl.options[timeEl.selectedIndex].text, gs=guestsEl.value;
+    $("okTitle").textContent="See you on "+nice+", "+name.split(" ")[0]+".";
+    $("okText").textContent="Table for "+gs+" at "+tt+". We’ll send a confirmation to "+email+" within the hour. To change anything, call +351 21 000 0000.";
+    $("form").hidden=true;$("ok").hidden=false;$("ok").focus();
+  });
+  $("again").onclick=function(){
+    $("form").reset();guestsEl.value="2";fillTimes();
+    $("ok").hidden=true;$("form").hidden=false;$("name").focus();
+  };
+})();
+</script>
+</body>
+</html>
