@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kova Studio — Crafted Digital Spaces</title>
   <style>
-    /* --- UNIQUE COLOR PALETTE & VARIABLES --- */
+    /* --- UNIQUE ORGANIC COLOR PALETTE --- */
     :root {
-      --bg-primary: #F6F3EB;      /* Warm Alabaster / Bone */
-      --bg-secondary: #ECE6D8;    /* Raw Linen */
-      --ink-primary: #1C2321;     /* Deep Pine Charcoal */
-      --ink-muted: #525B56;       /* Slate Moss */
-      --accent-rust: #C85A32;     /* Terracotta Clay */
+      --bg-primary: #F6F3EB;       /* Warm Alabaster */
+      --bg-secondary: #ECE6D8;     /* Raw Linen */
+      --bg-card: #FAF8F3;          /* Soft Ivory */
+      --ink-primary: #1C2321;      /* Deep Pine Charcoal */
+      --ink-muted: #525B56;        /* Slate Moss */
+      --accent-rust: #C85A32;      /* Terracotta Clay */
       --accent-rust-hover: #A94623;
-      --accent-sage: #7D8C75;     /* Muted Olive Sage */
+      --accent-sage: #5E7056;      /* Deep Olive Sage */
       --border-hairline: #D5CEBE;
-      
+
       --font-serif: "Georgia", "Times New Roman", serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
 
-    /* --- RESET & BASE STYLES --- */
+    /* --- RESET & BASE --- */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -44,20 +45,20 @@
       text-decoration: none;
     }
 
-    /* --- NAVIGATION BAR --- */
+    /* --- HEADER & NAVIGATION --- */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(246, 243, 235, 0.92);
+      background-color: rgba(246, 243, 235, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .nav-container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 1.1rem 1.5rem;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -84,7 +85,7 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 2rem;
+      gap: 1.8rem;
       align-items: center;
     }
 
@@ -99,7 +100,7 @@
     }
 
     .nav-cta {
-      padding: 0.55rem 1.1rem;
+      padding: 0.5rem 1.1rem;
       border: 1px solid var(--ink-primary);
       border-radius: 4px;
       color: var(--ink-primary) !important;
@@ -115,17 +116,19 @@
     .menu-toggle {
       display: none;
       background: none;
-      border: none;
-      font-size: 1.5rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 0.35rem 0.65rem;
+      font-size: 1.25rem;
       cursor: pointer;
       color: var(--ink-primary);
     }
 
     /* --- HERO SECTION --- */
     .hero {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 5.5rem 1.5rem 4.5rem;
+      padding: 5rem 1.5rem 4.5rem;
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
       gap: 3rem;
@@ -144,18 +147,18 @@
 
     h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
       line-height: 1.12;
       font-weight: normal;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
       letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 1.125rem;
+      font-size: 1.1rem;
       color: var(--ink-muted);
       max-width: 540px;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .btn-group {
@@ -167,13 +170,14 @@
     .btn-primary {
       background-color: var(--accent-rust);
       color: #FFFDF9;
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.7rem;
       border-radius: 4px;
       font-weight: 500;
       border: none;
       cursor: pointer;
       font-size: 0.95rem;
       transition: background-color 0.2s ease;
+      display: inline-block;
     }
 
     .btn-primary:hover {
@@ -183,13 +187,14 @@
     .btn-secondary {
       background-color: transparent;
       color: var(--ink-primary);
-      padding: 0.85rem 1.75rem;
+      padding: 0.85rem 1.7rem;
       border-radius: 4px;
       font-weight: 500;
       border: 1px solid var(--border-hairline);
       cursor: pointer;
       font-size: 0.95rem;
       transition: border-color 0.2s ease;
+      display: inline-block;
     }
 
     .btn-secondary:hover {
@@ -219,49 +224,89 @@
       border-bottom: 1px solid var(--border-hairline);
     }
 
-    /* --- FEATURES / SERVICES GRID --- */
+    /* --- SECTIONS & FILTERABLE GRID --- */
     .section {
       padding: 4.5rem 1.5rem;
       border-top: 1px solid var(--border-hairline);
     }
 
     .container {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
     .section-header {
-      margin-bottom: 3rem;
-      max-width: 600px;
+      max-width: 560px;
     }
 
     .section-header h2 {
       font-family: var(--font-serif);
       font-size: 2.1rem;
       font-weight: normal;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
 
     .section-header p {
       color: var(--ink-muted);
     }
 
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-muted);
+      padding: 0.45rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-primary);
+      border-color: var(--ink-primary);
+    }
+
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
     }
 
     .card {
-      background-color: #FAF8F3;
+      background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       padding: 2rem;
       border-radius: 6px;
-      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
       transform: translateY(-3px);
+      border-color: var(--ink-muted);
+    }
+
+    .card.hidden {
+      display: none;
     }
 
     .card-tag {
@@ -269,10 +314,11 @@
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--accent-sage);
-      background-color: rgba(125, 140, 117, 0.14);
+      background-color: rgba(94, 112, 86, 0.14);
       padding: 0.25rem 0.6rem;
       border-radius: 3px;
       margin-bottom: 1rem;
+      width: fit-content;
     }
 
     .card h3 {
@@ -285,10 +331,26 @@
     .card p {
       color: var(--ink-muted);
       font-size: 0.95rem;
+      margin-bottom: 1.5rem;
     }
 
-    /* --- ABOUT / SPLIT SECTION --- */
-    .about-section {
+    .card-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-rust);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* --- ABOUT & FAQ SPLIT --- */
+    .alt-bg {
       background-color: var(--bg-secondary);
     }
 
@@ -296,7 +358,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 3.5rem;
-      align-items: center;
+      align-items: start;
     }
 
     .quote-box {
@@ -304,13 +366,59 @@
       padding-left: 1.5rem;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--ink-primary);
+      margin-top: 1.5rem;
+    }
+
+    /* --- FAQ ACCORDION --- */
+    .faq-item {
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1rem 0;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.25rem 0;
+    }
+
+    .faq-icon {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      color: var(--accent-rust);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-top: 0.65rem;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
     }
 
     /* --- CONTACT FORM --- */
     .contact-wrapper {
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
@@ -341,103 +449,3 @@
       border-color: var(--accent-rust);
     }
 
-    .form-status {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: var(--accent-sage);
-      font-weight: 600;
-      display: none;
-    }
-
-    /* --- FOOTER --- */
-    footer {
-      background-color: var(--ink-primary);
-      color: var(--bg-secondary);
-      padding: 3.5rem 1.5rem 2rem;
-    }
-
-    .footer-grid {
-      max-width: 1140px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 2rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid rgba(236, 230, 216, 0.15);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      font-size: 0.9rem;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent-rust);
-    }
-
-    .copyright {
-      max-width: 1140px;
-      margin: 1.5rem auto 0;
-      font-size: 0.85rem;
-      color: rgba(236, 230, 216, 0.6);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    /* --- RESPONSIVE MOBILE --- */
-    @media (max-width: 768px) {
-      .hero, .split-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      nav ul {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: var(--bg-primary);
-        padding: 1.5rem;
-        border-bottom: 1px solid var(--border-hairline);
-        align-items: flex-start;
-      }
-
-      nav ul.active {
-        display: flex;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. HEADER & NAVIGATION -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <span class="logo-dot"></span> Kova Studio
-      </a>
-      <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
-      <nav>
-        <ul id="navMenu">
-          <li><a href="#services">Capabilities</a></li>
-          <li><a href="#approach">Approach</a></li>
-          <li><a href="#contact">Inquiries</a></li>
-          <li><a href="#contact" class="nav-cta">Start a Project</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- 2. HERO SECTION -->
-  <main>
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Independent Design &amp; Systems</span>
-        <h1>Thoughtful software built with human restraint.</h1>
