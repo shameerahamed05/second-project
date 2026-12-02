@@ -1,19 +1,21 @@
-/* 1. CSS Variables (Theme Settings) */
+/* 1. Royal Theme Variables */
 :root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --bg-body: #ffffff;
-  --bg-light: #f8fafc;
-  --bg-dark: #0f172a;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --radius: 8px;
-  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --transition: all 0.25s ease;
+  --navy-deep: #0b132b;
+  --navy-rich: #1c2541;
+  --gold-primary: #c5a059;
+  --gold-hover: #b08d48;
+  --gold-soft: rgba(197, 160, 89, 0.25);
+  --bg-white: #ffffff;
+  --bg-ivory: #faf8f5;
+  --text-dark: #141824;
+  --text-muted: #5c6274;
+  --border-subtle: #e8e2d9;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* 2. Reset & Base Styles */
+/* 2. Reset & Base Typography */
 * {
   margin: 0;
   padding: 0;
@@ -22,13 +24,17 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--text-main);
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background-color: var(--bg-white);
+  line-height: 1.7;
 }
 
-body {
-  background-color: var(--bg-body);
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--navy-deep);
+  line-height: 1.25;
 }
 
 a {
@@ -42,19 +48,45 @@ ul {
 
 .container {
   width: 90%;
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
 }
 
-/* 3. Navigation Bar */
+.narrow-container {
+  max-width: 680px;
+}
+
+/* 3. Decorative Accents */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gold-primary);
+  margin-bottom: 0.75rem;
+}
+
+.gold-divider {
+  width: 48px;
+  height: 1px;
+  background-color: var(--gold-primary);
+  margin: 1.25rem auto 0;
+}
+
+.gold-dot {
+  color: var(--gold-primary);
+}
+
+/* 4. Minimalist Navbar */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border-color);
-  padding: 1rem 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.25rem 0;
 }
 
 .nav-content {
@@ -64,258 +96,334 @@ ul {
 }
 
 .logo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--navy-deep);
+}
+
+.logo.light {
+  color: #ffffff;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
-.nav-links a {
-  font-weight: 500;
+.nav-links a:not(.btn-outline-gold):hover {
+  color: var(--gold-primary);
   transition: var(--transition);
 }
 
-.nav-links a:hover {
-  color: var(--primary);
-}
-
-/* 4. Buttons */
+/* 5. Buttons */
 .btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius);
+  padding: 0.9rem 2rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
   cursor: pointer;
-  border: none;
   transition: var(--transition);
 }
 
-.btn-small {
-  padding: 0.45rem 1rem;
-  background: var(--primary);
-  color: #fff !important;
-  border-radius: var(--radius);
+.btn-outline-gold {
+  padding: 0.6rem 1.35rem;
+  border: 1px solid var(--gold-primary);
+  color: var(--navy-deep);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: var(--transition);
 }
 
-.btn-small:hover {
-  background: var(--primary-dark);
-}
-
-.btn-primary {
-  background: var(--primary);
+.btn-outline-gold:hover {
+  background: var(--gold-primary);
   color: #ffffff;
 }
 
-.btn-primary:hover {
-  background: var(--primary-dark);
+.btn-gold {
+  background: var(--gold-primary);
+  color: #ffffff;
+  border: 1px solid var(--gold-primary);
+}
+
+.btn-gold:hover {
+  background: var(--gold-hover);
   transform: translateY(-2px);
 }
 
-.btn-secondary {
-  background: transparent;
+.btn-navy {
+  background: var(--navy-deep);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--navy-deep);
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+.btn-navy:hover {
+  background: var(--navy-rich);
+}
+
+.btn-text {
+  color: #ffffff;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.btn-text:hover {
+  color: var(--gold-primary);
 }
 
 .full-width {
   width: 100%;
 }
 
-/* 5. Hero Section */
+/* 6. Regal Hero Section */
 .hero {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  background: radial-gradient(circle at top right, #1c2541 0%, #0b132b 75%);
   color: #ffffff;
   text-align: center;
-  padding: 6rem 0;
+  padding: 7.5rem 0;
+  border-bottom: 3px solid var(--gold-primary);
+}
+
+.hero-inner {
+  max-width: 760px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  margin-bottom: 1rem;
-  line-height: 1.2;
+  color: #ffffff;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin-bottom: 1.5rem;
 }
 
 .hero p {
-  max-width: 600px;
-  margin: 0 auto 2rem;
   color: #cbd5e1;
   font-size: 1.1rem;
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  font-weight: 400;
 }
 
-.hero-buttons {
+.hero-actions {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-/* 6. Content Sections & Cards */
+/* 7. Sections & Royal Cards */
 .section {
-  padding: 5rem 0;
+  padding: 6.5rem 0;
 }
 
-.bg-light {
-  background-color: var(--bg-light);
+.bg-ivory {
+  background-color: var(--bg-ivory);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.section-title {
+.section-header {
   text-align: center;
-  font-size: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 4rem;
 }
 
-.grid-3 {
+.section-header h2 {
+  font-size: 2.35rem;
+}
+
+.royal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.25rem;
 }
 
-.card {
-  background: #ffffff;
-  padding: 2rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow);
+.royal-card {
+  background: var(--bg-white);
+  padding: 3rem 2.25rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  position: relative;
   transition: var(--transition);
 }
 
-.card:hover {
-  transform: translateY(-5px);
+.royal-card:hover {
+  border-color: var(--gold-primary);
+  box-shadow: 0 20px 40px -15px rgba(11, 19, 43, 0.08);
+  transform: translateY(-4px);
 }
 
-.card h3 {
-  margin-bottom: 0.75rem;
-  color: var(--primary);
-}
-
-.card p {
-  color: var(--text-muted);
-}
-
-/* 7. Split Two-Column Layout */
-.split-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-.split-text h2 {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-}
-
-.split-text p {
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-
-.check-list li {
-  margin-bottom: 0.5rem;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.check-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--primary);
-  font-weight: bold;
-}
-
-.image-placeholder {
-  background: #cbd5e1;
-  color: #475569;
-  height: 300px;
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-}
-
-/* 8. Form Styling */
-.form-container {
-  max-width: 600px;
-}
-
-.contact-form {
-  background: var(--bg-light);
-  padding: 2rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-color);
-}
-
-.form-group {
+.card-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--gold-primary);
   margin-bottom: 1.25rem;
 }
 
-.form-group label {
+.royal-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.royal-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* 8. Editorial Split Section */
+.split-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.editorial-frame {
+  padding: 1rem;
+  border: 1px solid var(--gold-primary);
+  background: var(--bg-white);
+}
+
+.frame-inner {
+  height: 360px;
+  background: var(--navy-deep);
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+  font-size: 1.1rem;
+}
+
+.editorial-copy h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.25rem;
+}
+
+.editorial-copy p {
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.royal-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--navy-deep);
+}
+
+.royal-list li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  color: var(--gold-primary);
+  font-size: 0.7rem;
+  top: 0.15rem;
+}
+
+/* 9. Clean Minimalist Form */
+.royal-form {
+  background: var(--bg-ivory);
+  padding: 3rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
   display: block;
-  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   font-weight: 600;
-  font-size: 0.9rem;
+  color: var(--navy-deep);
+  margin-bottom: 0.5rem;
 }
 
-.form-group input,
-.form-group textarea {
+.input-group input,
+.input-group textarea {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition: var(--transition);
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: 2px solid var(--primary);
-  border-color: transparent;
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
 }
 
-/* 9. Footer */
+/* 10. Footer */
 .footer {
-  background: var(--bg-dark);
+  background: var(--navy-deep);
   color: #94a3b8;
-  padding: 2rem 0;
-  font-size: 0.9rem;
+  padding: 4rem 0;
+  border-top: 2px solid var(--gold-primary);
 }
 
-.footer-content {
+.footer-grid {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 2rem;
+}
+
+.footer-tagline {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
 }
 
 .footer-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 2rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .footer-links a:hover {
-  color: #ffffff;
+  color: var(--gold-primary);
 }
 
-/* 10. Mobile Responsiveness */
+/* 11. Responsive Adjustments */
 @media (max-width: 768px) {
-  .split-layout {
+  .split-editorial,
+  .form-row {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
-  
+
   .nav-links {
     gap: 1rem;
-    font-size: 0.9rem;
+  }
+
+  .royal-form {
+    padding: 1.75rem;
   }
 }
