@@ -3,106 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modern Enhanced Webpage</title>
+  <title>Aurelia — Royal & Clean UI</title>
+  <!-- Editorial Serif & Clean Sans-Serif Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Sticky Navigation Bar -->
+  <!-- Minimalist Sticky Header -->
   <header class="navbar">
     <div class="container nav-content">
-      <a href="#" class="logo">BrandLogo</a>
+      <a href="#" class="logo">AURELIA<span class="gold-dot">.</span></a>
       <nav>
         <ul class="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact" class="btn-small">Contact</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#heritage">Heritage</a></li>
+          <li><a href="#services">Bespoke</a></li>
+          <li><a href="#contact" class="btn-outline-gold">Private Inquiry</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="container">
-      <h1>Build Modern Websites Faster</h1>
-      <p>A clean, responsive HTML and CSS starter template with all the essential layout components built in.</p>
-      <div class="hero-buttons">
-        <a href="#features" class="btn btn-primary">Explore Features</a>
-        <a href="#about" class="btn btn-secondary">Learn More</a>
+  <!-- Regal Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Est. 1924 &bull; Timeless Craftsmanship</span>
+      <h1>Refined Elegance in Every Detail</h1>
+      <p>Experience a harmonious blend of classical heritage and contemporary minimalism, curated for those who appreciate enduring quality.</p>
+      <div class="hero-actions">
+        <a href="#collections" class="btn btn-gold">Explore Catalogue</a>
+        <a href="#heritage" class="btn btn-text">Our Story &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Feature Cards Grid -->
-  <section id="features" class="section">
+  <!-- Clean Three-Pillar Grid -->
+  <section id="collections" class="section">
     <div class="container">
-      <h2 class="section-title">Core Features</h2>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Responsive Grid</h3>
-          <p>Automatically adapts from multi-column desktop views to single-column mobile screens using CSS Grid.</p>
-        </div>
-        <div class="card">
-          <h3>CSS Variables</h3>
-          <p>Change your entire site's color palette and typography from one central place at the top of the stylesheet.</p>
-        </div>
-        <div class="card">
-          <h3>Interactive States</h3>
-          <p>Includes smooth scrolling, hover elevations, and accessible focus outlines for buttons and forms.</p>
-        </div>
+      <div class="section-header">
+        <span class="eyebrow">Curated Excellence</span>
+        <h2>Signature Pillars</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="royal-grid">
+        <article class="royal-card">
+          <span class="card-num">01</span>
+          <h3>Bespoke Design</h3>
+          <p>Tailored compositions crafted with architectural precision, balanced proportions, and subtle golden accents.</p>
+        </article>
+
+        <article class="royal-card">
+          <span class="card-num">02</span>
+          <h3>Noble Materials</h3>
+          <p>Built on a foundation of warm alabaster surfaces, deep midnight tones, and timeless editorial typography.</p>
+        </article>
+
+        <article class="royal-card">
+          <span class="card-num">03</span>
+          <h3>Effortless Poise</h3>
+          <p>Uncluttered layouts with generous breathing room ensure every element commands quiet authority.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Two-Column About Section -->
-  <section id="about" class="section bg-light">
-    <div class="container split-layout">
-      <div class="split-text">
-        <h2>Designed for Clarity</h2>
-        <p>This layout uses semantic HTML5 tags paired with modern Flexbox and Grid techniques. You can easily swap out text, add images, or duplicate sections to fit your project.</p>
-        <ul class="check-list">
-          <li>Clean reset and box-sizing rules</li>
-          <li>Sticky header with smooth anchor links</li>
-          <li>Ready-to-use contact form styling</li>
+  <!-- Editorial Split Showcase -->
+  <section id="heritage" class="section bg-ivory">
+    <div class="container split-editorial">
+      <div class="editorial-frame">
+        <div class="frame-inner">
+          <span>Architectural Showcase</span>
+        </div>
+      </div>
+      <div class="editorial-copy">
+        <span class="eyebrow">The Philosophy</span>
+        <h2>Where Tradition Meets Modern Clarity</h2>
+        <p>True luxury whispers rather than shouts. By pairing generous negative space with delicate 1-pixel borders and warm metallic highlights, your content takes center stage without distraction.</p>
+        <ul class="royal-list">
+          <li>High-contrast typography for effortless reading</li>
+          <li>Subtle satin hover transitions</li>
+          <li>Balanced, responsive symmetry across all devices</li>
         </ul>
       </div>
-      <div class="split-media">
-        <div class="image-placeholder">Image / Media Area</div>
-      </div>
     </div>
   </section>
 
-  <!-- Contact Form Section -->
+  <!-- Minimalist Inquiry Form -->
   <section id="contact" class="section">
-    <div class="container form-container">
-      <h2 class="section-title">Get In Touch</h2>
-      <form class="contact-form">
-        <div class="form-group">
-          <label for="name">Full Name</label>
-          <input type="text" id="name" placeholder="Jane Doe" required>
+    <div class="container narrow-container">
+      <div class="section-header">
+        <span class="eyebrow">Concierge</span>
+        <h2>Request a Consultation</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <form class="royal-form">
+        <div class="form-row">
+          <div class="input-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Alexander Sterling" required>
+          </div>
+          <div class="input-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="alexander@domain.com" required>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="jane@example.com" required>
+        <div class="input-group">
+          <label for="interest">Area of Interest</label>
+          <input type="text" id="interest" placeholder="Private Commission / Advisory">
         </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+        <div class="input-group">
+          <label for="notes">Message</label>
+          <textarea id="notes" rows="4" placeholder="Share the details of your inquiry..."></textarea>
         </div>
-        <button type="submit" class="btn btn-primary full-width">Send Message</button>
+        <button type="submit" class="btn btn-navy full-width">Submit Inquiry</button>
       </form>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Sovereign Footer -->
   <footer class="footer">
-    <div class="container footer-content">
-      <p>&copy; 2026 BrandLogo. All rights reserved.</p>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo light">AURELIA<span class="gold-dot">.</span></div>
+        <p class="footer-tagline">Crafted with distinction and timeless poise.</p>
+      </div>
       <div class="footer-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
       </div>
     </div>
   </footer>
