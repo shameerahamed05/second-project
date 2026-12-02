@@ -3,103 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aurelia — Royal & Clean UI</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  
+  <title>Kova Studio — Crafted Digital Spaces</title>
   <style>
-    /* 1. Royal Theme Variables */
+    /* --- UNIQUE COLOR PALETTE & VARIABLES --- */
     :root {
-      --navy-deep: #0b132b;
-      --navy-rich: #1c2541;
-      --gold-primary: #c5a059;
-      --gold-hover: #b08d48;
-      --bg-white: #ffffff;
-      --bg-ivory: #faf8f5;
-      --text-dark: #141824;
-      --text-muted: #5c6274;
-      --border-subtle: #e8e2d9;
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --bg-primary: #F6F3EB;      /* Warm Alabaster / Bone */
+      --bg-secondary: #ECE6D8;    /* Raw Linen */
+      --ink-primary: #1C2321;     /* Deep Pine Charcoal */
+      --ink-muted: #525B56;       /* Slate Moss */
+      --accent-rust: #C85A32;     /* Terracotta Clay */
+      --accent-rust-hover: #A94623;
+      --accent-sage: #7D8C75;     /* Muted Olive Sage */
+      --border-hairline: #D5CEBE;
+      
+      --font-serif: "Georgia", "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
 
-    /* 2. Reset & Base Typography */
+    /* --- RESET & BASE STYLES --- */
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      font-family: var(--font-sans);
-      color: var(--text-dark);
-      background-color: var(--bg-white);
-      line-height: 1.7;
     }
 
-    h1, h2, h3 {
-      font-family: var(--font-serif);
-      font-weight: 500;
-      color: var(--navy-deep);
-      line-height: 1.25;
+    body {
+      background-color: var(--bg-primary);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
-    ul {
-      list-style: none;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
-    .narrow-container {
-      max-width: 680px;
-    }
-
-    /* 3. Decorative Accents */
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--gold-primary);
-      margin-bottom: 0.75rem;
-    }
-
-    .gold-divider {
-      width: 48px;
-      height: 1px;
-      background-color: var(--gold-primary);
-      margin: 1.25rem auto 0;
-    }
-
-    .gold-dot {
-      color: var(--gold-primary);
-    }
-
-    /* 4. Minimalist Navbar */
-    .navbar {
+    /* --- NAVIGATION BAR --- */
+    header {
       position: sticky;
       top: 0;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 1.25rem 0;
+      z-index: 100;
+      background-color: rgba(246, 243, 235, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .nav-content {
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -107,354 +65,379 @@
 
     .logo {
       font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--navy-deep);
-    }
-
-    .logo.light {
-      color: #ffffff;
-    }
-
-    .nav-links {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 2.25rem;
-      font-size: 0.9rem;
-      font-weight: 500;
+      gap: 0.5rem;
     }
 
-    .nav-links a:not(.btn-outline-gold):hover {
-      color: var(--gold-primary);
-      transition: var(--transition);
-    }
-
-    /* 5. Buttons */
-    .btn {
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--accent-rust);
+      border-radius: 50%;
       display: inline-block;
-      padding: 0.9rem 2rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-radius: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.1rem;
+      border: 1px solid var(--ink-primary);
+      border-radius: 4px;
+      color: var(--ink-primary) !important;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-primary) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
       cursor: pointer;
-      transition: var(--transition);
+      color: var(--ink-primary);
     }
 
-    .btn-outline-gold {
-      padding: 0.6rem 1.35rem;
-      border: 1px solid var(--gold-primary);
-      color: var(--navy-deep);
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: var(--transition);
-    }
-
-    .btn-outline-gold:hover {
-      background: var(--gold-primary);
-      color: #ffffff;
-    }
-
-    .btn-gold {
-      background: var(--gold-primary);
-      color: #ffffff;
-      border: 1px solid var(--gold-primary);
-    }
-
-    .btn-gold:hover {
-      background: var(--gold-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-navy {
-      background: var(--navy-deep);
-      color: #ffffff;
-      border: 1px solid var(--navy-deep);
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-rich);
-    }
-
-    .btn-text {
-      color: #ffffff;
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-
-    .btn-text:hover {
-      color: var(--gold-primary);
-    }
-
-    .full-width {
-      width: 100%;
-    }
-
-    /* 6. Regal Hero Section */
+    /* --- HERO SECTION --- */
     .hero {
-      background: radial-gradient(circle at top right, #1c2541 0%, #0b132b 75%);
-      color: #ffffff;
-      text-align: center;
-      padding: 7.5rem 0;
-      border-bottom: 3px solid var(--gold-primary);
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 3rem;
+      align-items: center;
     }
 
-    .hero-inner {
-      max-width: 760px;
+    .eyebrow {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--accent-rust);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: block;
     }
 
-    .hero h1 {
-      color: #ffffff;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      line-height: 1.12;
+      font-weight: normal;
       margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      max-width: 580px;
-      margin: 0 auto 2.5rem;
-      font-weight: 400;
+      font-size: 1.125rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-bottom: 2.25rem;
     }
 
-    .hero-actions {
+    .btn-group {
       display: flex;
-      justify-content: center;
-      align-items: center;
       gap: 1rem;
       flex-wrap: wrap;
     }
 
-    /* 7. Sections & Royal Cards */
-    .section {
-      padding: 6.5rem 0;
-    }
-
-    .bg-ivory {
-      background-color: var(--bg-ivory);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-header h2 {
-      font-size: 2.35rem;
-    }
-
-    .royal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.25rem;
-    }
-
-    .royal-card {
-      background: var(--bg-white);
-      padding: 3rem 2.25rem;
-      border: 1px solid var(--border-subtle);
-      border-radius: 2px;
-      position: relative;
-      transition: var(--transition);
-    }
-
-    .royal-card:hover {
-      border-color: var(--gold-primary);
-      box-shadow: 0 20px 40px -15px rgba(11, 19, 43, 0.08);
-      transform: translateY(-4px);
-    }
-
-    .card-num {
-      display: block;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.25rem;
-      color: var(--gold-primary);
-      margin-bottom: 1.25rem;
-    }
-
-    .royal-card h3 {
-      font-size: 1.45rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .royal-card p {
-      color: var(--text-muted);
+    .btn-primary {
+      background-color: var(--accent-rust);
+      color: #FFFDF9;
+      padding: 0.85rem 1.75rem;
+      border-radius: 4px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
       font-size: 0.95rem;
+      transition: background-color 0.2s ease;
     }
 
-    /* 8. Editorial Split Section */
-    .split-editorial {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4.5rem;
-      align-items: center;
+    .btn-primary:hover {
+      background-color: var(--accent-rust-hover);
     }
 
-    .editorial-frame {
-      padding: 1rem;
-      border: 1px solid var(--gold-primary);
-      background: var(--bg-white);
-    }
-
-    .frame-inner {
-      height: 360px;
-      background: var(--navy-deep);
-      color: var(--gold-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      letter-spacing: 0.08em;
-      font-size: 1.1rem;
-    }
-
-    .editorial-copy h2 {
-      font-size: 2.2rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .editorial-copy p {
-      color: var(--text-muted);
-      margin-bottom: 1.75rem;
-    }
-
-    .royal-list li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.75rem;
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink-primary);
+      padding: 0.85rem 1.75rem;
+      border-radius: 4px;
+      font-weight: 500;
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
       font-size: 0.95rem;
-      color: var(--navy-deep);
+      transition: border-color 0.2s ease;
     }
 
-    .royal-list li::before {
-      content: "◆";
-      position: absolute;
-      left: 0;
-      color: var(--gold-primary);
-      font-size: 0.7rem;
-      top: 0.15rem;
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
     }
 
-    /* 9. Clean Minimalist Form */
-    .royal-form {
-      background: var(--bg-ivory);
-      padding: 3rem;
-      border: 1px solid var(--border-subtle);
+    .hero-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-hairline);
+      padding: 2rem;
+      border-radius: 6px;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-
-    .input-group {
-      margin-bottom: 1.5rem;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 600;
-      color: var(--navy-deep);
+    .hero-card-stat {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      color: var(--ink-primary);
+      line-height: 1;
       margin-bottom: 0.5rem;
     }
 
-    .input-group input,
-    .input-group textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      background: var(--bg-white);
-      border: 1px solid var(--border-subtle);
-      border-radius: 2px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text-dark);
-      transition: var(--transition);
+    .hero-card-label {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .input-group input:focus,
-    .input-group textarea:focus {
-      outline: none;
-      border-color: var(--gold-primary);
+    /* --- FEATURES / SERVICES GRID --- */
+    .section {
+      padding: 4.5rem 1.5rem;
+      border-top: 1px solid var(--border-hairline);
     }
 
-    /* 10. Footer */
-    .footer {
-      background: var(--navy-deep);
-      color: #94a3b8;
-      padding: 4rem 0;
-      border-top: 2px solid var(--gold-primary);
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
     }
 
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+    .section-header {
+      margin-bottom: 3rem;
+      max-width: 600px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: normal;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--ink-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
     }
 
-    .footer-tagline {
-      margin-top: 0.5rem;
+    .card {
+      background-color: #FAF8F3;
+      border: 1px solid var(--border-hairline);
+      padding: 2rem;
+      border-radius: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-sage);
+      background-color: rgba(125, 140, 117, 0.14);
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: normal;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- ABOUT / SPLIT SECTION --- */
+    .about-section {
+      background-color: var(--bg-secondary);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--accent-rust);
+      padding-left: 1.5rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--ink-primary);
+    }
+
+    /* --- CONTACT FORM --- */
+    .contact-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
       font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background-color: #FFFDF9;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-rust);
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--accent-sage);
+      font-weight: 600;
+      display: none;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--ink-primary);
+      color: var(--bg-secondary);
+      padding: 3.5rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(236, 230, 216, 0.15);
     }
 
     .footer-links {
       display: flex;
       gap: 2rem;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-size: 0.9rem;
     }
 
     .footer-links a:hover {
-      color: var(--gold-primary);
+      color: var(--accent-rust);
     }
 
-    /* 11. Responsive Adjustments */
+    .copyright {
+      max-width: 1140px;
+      margin: 1.5rem auto 0;
+      font-size: 0.85rem;
+      color: rgba(236, 230, 216, 0.6);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* --- RESPONSIVE MOBILE --- */
     @media (max-width: 768px) {
-      .split-editorial,
-      .form-row {
+      .hero, .split-layout {
         grid-template-columns: 1fr;
-        gap: 2rem;
       }
 
-      .nav-links {
-        gap: 1rem;
+      .menu-toggle {
+        display: block;
       }
 
-      .royal-form {
-        padding: 1.75rem;
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-hairline);
+        align-items: flex-start;
+      }
+
+      nav ul.active {
+        display: flex;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Minimalist Sticky Header -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">AURELIA<span class="gold-dot">.</span></a>
+  <!-- 1. HEADER & NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span> Kova Studio
+      </a>
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
       <nav>
-        <ul class="nav-links">
-          <li><a href="#collections">Collections</a></li>
-          <li><a href="#heritage">Heritage</a></li>
-          <li><a href="#contact" class="btn-outline-gold">Private Inquiry</a></li>
+        <ul id="navMenu">
+          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Inquiries</a></li>
+          <li><a href="#contact" class="nav-cta">Start a Project</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Regal Hero Section -->
-  <section class="hero">
-    <div class="container hero-inner">
+  <!-- 2. HERO SECTION -->
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Independent Design &amp; Systems</span>
+        <h1>Thoughtful software built with human restraint.</h1>
